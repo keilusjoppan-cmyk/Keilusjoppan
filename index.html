@@ -89,9 +89,12 @@
   <h2>Gjafabréf Keilusjoppunnar</h2>
 
   <p class="ball-order-text">
-    Veldu upphæð, tiltekna vöru eða keilukúlu með borun úr einum af verðflokkunum.
-    Með verðflokki getur viðtakandinn valið kúlu með okkar aðstoð.
+    Gefðu upphæð, eina eða fleiri vörur eða keilukúlu með borun.
   </p>
+
+  <details>
+    <summary class="ball-order-button" style="cursor: pointer;">SKOÐA GJAFABRÉF</summary>
+    <div style="margin-top: 1.5rem;">
 
   <p class="ball-order-text">
     <strong>Keilukúla með borun</strong><br>
@@ -168,10 +171,20 @@
              style="display: block; margin: .5rem 0 1rem; padding: .5rem; font: inherit;">
     </label>
     <button type="submit" class="ball-order-button"
-            style="background: transparent; cursor: pointer;">PANTA GJAFABRÉF →</button>
+            style="background: transparent; cursor: pointer;">BÆTA VIÐ Í GJAFABRÉF</button>
   </form>
+
+  <div style="max-width: 600px; margin-top: 1.25rem;">
+    <h3>Valið í gjafabréfið</h3>
+    <p id="gjafalisti-stada" role="status">Bættu við því sem þú vilt gefa.</p>
+    <ul id="gjafalisti" style="padding-inline-start: 1.25rem;"></ul>
+    <button id="gjafalisti-panta" type="button" class="ball-order-button" hidden
+            style="background: transparent; cursor: pointer;">
+      PANTA GJAFABRÉF →
+    </button>
+  </div>
   <p class="ball-order-text" style="margin-top: 1rem;">
-    Pöntunarhnappurinn opnar tölvupóst með valinu þínu. Við staðfestum verð og
+    Pöntunarhnappurinn opnar einn tölvupóst með öllu sem þú valdir. Við staðfestum verð og
     framboð áður en þú greiðir. Borun fylgir keilukúlum.
   </p>
   <noscript>
@@ -184,6 +197,16 @@
       const choice = document.getElementById('gjafabref-vara');
       const amountRow = document.getElementById('gjafabref-upphaed-reitur');
       const amount = document.getElementById('gjafabref-upphaed');
+      const list = document.getElementById('gjafalisti');
+      const status = document.getElementById('gjafalisti-stada');
+      const order = document.getElementById('gjafalisti-panta');
+      const gifts = [];
+
+      function updateOrderButton() {
+        order.hidden = gifts.length === 0;
+        order.style.display = order.hidden ? 'none' : '';
+      }
+      updateOrderButton();
 
       function updateAmountField() {
         const customAmount = choice.value === 'onnur-upphaed';
@@ -201,9 +224,36 @@
         const gift = choice.value === 'onnur-upphaed'
           ? new Intl.NumberFormat('is-IS').format(amount.valueAsNumber) + ' kr.'
           : choice.value;
+        const item = document.createElement('li');
+        item.style.marginBlock = '.6rem';
+        item.textContent = gift + ' ';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Fjarlægja';
+        remove.setAttribute('aria-label', 'Fjarlægja ' + gift);
+        const entry = { gift };
+        remove.addEventListener('click', () => {
+          gifts.splice(gifts.indexOf(entry), 1);
+          item.remove();
+          status.textContent = gift + ' tekið af listanum. Fjöldi á lista: ' + gifts.length + '.';
+          updateOrderButton();
+          choice.focus();
+        });
+        item.append(remove);
+        list.append(item);
+        gifts.push(entry);
+        status.textContent = gift + ' bætt við. Fjöldi á lista: ' + gifts.length + '.';
+        updateOrderButton();
+        form.reset();
+        updateAmountField();
+        choice.focus();
+      });
+
+      order.addEventListener('click', () => {
+        if (gifts.length === 0) return;
         const body = [
           'Góðan dag,', '', 'Mig langar að panta gjafabréf.',
-          'Val: ' + gift, '', 'Nafn kaupanda: ',
+          ...gifts.map(entry => '- ' + entry.gift), '', 'Nafn kaupanda: ',
           'Netfang fyrir gjafabréfið: ', '', 'Kveðja'
         ].join('\r\n');
         window.location.href = 'mailto:keilusjoppan@gmail.com?subject=' +
@@ -224,6 +274,8 @@
          Kennitala: XXXXXX-XXXX (ef þörf er á)
          Setjið staðfestar upplýsingar hér áður en þær eru birtar. -->
   </div>
+    </div>
+  </details>
 </section>
 
 <section id="vorur" class="section white">
