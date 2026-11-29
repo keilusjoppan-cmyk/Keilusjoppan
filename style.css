@@ -1556,7 +1556,7 @@ header .logo img {
 }
 /* Forsíða – slaufa í gjafabréfakaflanum */
 @media (min-width: 901px) {
-  ##gjafabref.gift-home {
+  #gjafabref.gift-home {
     background-color: #111;
     background-image:
       linear-gradient(to right, #111 52%, transparent 75%),
@@ -1566,8 +1566,8 @@ header .logo img {
     background-size: cover, clamp(240px, 30vw, 400px) auto;
   }
 
-  ##gjafabref.gift-home h2,
-  ##gjafabref.gift-home .ball-order-text {
+  #gjafabref.gift-home h2,
+  #gjafabref.gift-home .ball-order-text {
     max-width: 54%;
   }
 }
