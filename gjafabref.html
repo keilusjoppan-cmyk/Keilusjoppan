@@ -22,3 +22,195 @@
   </main>
 </body>
 </html>
+<section id="gjafabref" class="ball-order-cta" style="scroll-margin-top: 90px;">
+  <h2>Gjafabréf Keilusjoppunnar</h2>
+
+  <p class="ball-order-text">
+    Gefðu upphæð, eina eða fleiri vörur eða keilukúlu með borun.
+  </p>
+
+  <details>
+    <summary class="ball-order-button" style="cursor: pointer;">SKOÐA GJAFABRÉF</summary>
+    <div style="margin-top: 1.5rem;">
+
+  <p class="ball-order-text">
+    <strong>Keilukúla með borun</strong><br>
+    Verðflokkur 1: allt að 36.000 kr., t.d. Tropical Surge eða Hustle VP.<br>
+    Verðflokkur 2: allt að 43.000 kr., t.d. Perfect GEM.<br>
+    Verðflokkur 3: allt að 47.000 kr., t.d. !Q Tour Sapphire, Bionic eða Concept.
+  </p>
+
+  <form id="gjafabref-val" style="max-width: 600px;">
+    <label for="gjafabref-vara" style="display: block; margin-bottom: .5rem;">
+      Hvað viltu gefa?
+    </label>
+    <select id="gjafabref-vara" required
+            style="display: block; width: 100%; padding: .7rem; margin-bottom: 1rem; font: inherit;">
+      <option value="">Veldu gjafabréf</option>
+      <optgroup label="Gjafabréf fyrir upphæð">
+        <option>5.000 kr.</option>
+        <option>10.000 kr.</option>
+        <option>20.000 kr.</option>
+        <option value="onnur-upphaed">Önnur upphæð</option>
+      </optgroup>
+      <optgroup label="Keilukúla með borun – verðflokkar">
+        <option>Verðflokkur 1 – 36.000 kr.</option>
+        <option>Verðflokkur 2 – 43.000 kr.</option>
+        <option>Verðflokkur 3 – 47.000 kr.</option>
+      </optgroup>
+    <optgroup label="Keilukúlur">
+      <option>ROTO GRIP Perfect GEM</option>
+      <option>STORM Tropical Surge – Kiwi / Apple / Avocado</option>
+      <option>STORM Tropical Surge – Gold / Bronze / Medallion</option>
+      <option>ROTO GRIP Hustle VP</option>
+      <option>STORM !Q Tour Sapphire</option>
+      <option>STORM !Q Tour 78/U</option>
+      <option>STORM Concept</option>
+      <option>STORM Bionic</option>
+      <option>STORM Spot On - Dark blue / Blue / Gold</option>
+      <option>PRO BOWL Blue / Orange / Silver</option>
+      <option>STORM Next Factor</option>
+    </optgroup>
+    <optgroup label="Keiluskór">
+      <option>DEXTER SST 6 Hybrid BOA</option>
+      <option>DEXTER Turbo BOA Black</option>
+      <option>DEXTER Ricky V Black/Alloy</option>
+      <option>DEXTER SST 8 Pro White/Black</option>
+      <option>DEXTER SST X White/Seaglass</option>
+      <option>DEXTER Pro BOA Off White</option>
+      <option>PROBOWL Regala</option>
+      <option>PROBOWL Luma</option>
+    </optgroup>
+    <optgroup label="Keilutöskur">
+      <option>STORM 1-Ball Solo Tote Black/Pink</option>
+      <option>STORM 1-Ball Solo Tote Black/Red</option>
+      <option>900 GLOBAL 2-Ball Deluxe Roller Blue/Gold</option>
+      <option>ROTO GRIP 2-Ball Tour Tote Achromatic</option>
+      <option>R/T 2-Ball Steel Blue/Black</option>
+      <option>PROBOWL Deluxe 3-Ball Roller Black/Carbon Orange</option>
+      <option>900 GLOBAL 3-Ball Deluxe Roller Blue/Gold</option>
+      <option>STREAMLINE 4-Ball Streamline Carbon Black</option>
+    </optgroup>
+    <optgroup label="Fylgihlutir">
+      <option>PROBOWL Shammy</option>
+      <option>PROBOWL Ball Wipes</option>
+      <option>STORM Thumb Tape 12 Pack</option>
+      <option>STORM Max Pro Thumb Tape</option>
+      <option>STORM Xtra-Grip Black</option>
+      <option>STORM Universal Wrist Brace</option>
+      <option>STORM C2 Wrist Device</option>
+      <option>STORM C4 Wrist Device</option>
+    </optgroup>
+    </select>
+    <label id="gjafabref-upphaed-reitur" hidden>
+      Upphæð í krónum
+      <input id="gjafabref-upphaed" type="number" min="1" step="1" inputmode="numeric"
+             style="display: block; margin: .5rem 0 1rem; padding: .5rem; font: inherit;">
+    </label>
+    <button type="submit" class="ball-order-button"
+            style="background: transparent; cursor: pointer;">BÆTA VIÐ Í GJAFABRÉF</button>
+  </form>
+
+  <div style="max-width: 600px; margin-top: 1.25rem;">
+    <h3>Valið í gjafabréfið</h3>
+    <p id="gjafalisti-stada" role="status">Bættu við því sem þú vilt gefa.</p>
+    <ul id="gjafalisti" style="padding-inline-start: 1.25rem;"></ul>
+    <button id="gjafalisti-panta" type="button" class="ball-order-button" hidden
+            style="background: transparent; cursor: pointer;">
+      PANTA GJAFABRÉF →
+    </button>
+  </div>
+  <p class="ball-order-text" style="margin-top: 1rem;">
+    Pöntunarhnappurinn opnar einn tölvupóst með öllu sem þú valdir. Við staðfestum verð og
+    framboð áður en þú greiðir. Borun fylgir keilukúlum.
+  </p>
+  <noscript>
+    <p>Sendu okkur valið þitt á <a href="mailto:keilusjoppan@gmail.com">keilusjoppan@gmail.com</a>.</p>
+  </noscript>
+
+  <script>
+    (() => {
+      const form = document.getElementById('gjafabref-val');
+      const choice = document.getElementById('gjafabref-vara');
+      const amountRow = document.getElementById('gjafabref-upphaed-reitur');
+      const amount = document.getElementById('gjafabref-upphaed');
+      const list = document.getElementById('gjafalisti');
+      const status = document.getElementById('gjafalisti-stada');
+      const order = document.getElementById('gjafalisti-panta');
+      const gifts = [];
+
+      function updateOrderButton() {
+        order.hidden = gifts.length === 0;
+        order.style.display = order.hidden ? 'none' : '';
+      }
+      updateOrderButton();
+
+      function updateAmountField() {
+        const customAmount = choice.value === 'onnur-upphaed';
+        amountRow.hidden = !customAmount;
+        amount.required = customAmount;
+        amount.disabled = !customAmount;
+      }
+
+      choice.addEventListener('change', updateAmountField);
+      window.addEventListener('pageshow', updateAmountField);
+      updateAmountField();
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const gift = choice.value === 'onnur-upphaed'
+          ? new Intl.NumberFormat('is-IS').format(amount.valueAsNumber) + ' kr.'
+          : choice.value;
+        const item = document.createElement('li');
+        item.style.marginBlock = '.6rem';
+        item.textContent = gift + ' ';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Fjarlægja';
+        remove.setAttribute('aria-label', 'Fjarlægja ' + gift);
+        const entry = { gift };
+        remove.addEventListener('click', () => {
+          gifts.splice(gifts.indexOf(entry), 1);
+          item.remove();
+          status.textContent = gift + ' tekið af listanum. Fjöldi á lista: ' + gifts.length + '.';
+          updateOrderButton();
+          choice.focus();
+        });
+        item.append(remove);
+        list.append(item);
+        gifts.push(entry);
+        status.textContent = gift + ' bætt við. Fjöldi á lista: ' + gifts.length + '.';
+        updateOrderButton();
+        form.reset();
+        updateAmountField();
+        choice.focus();
+      });
+
+      order.addEventListener('click', () => {
+        if (gifts.length === 0) return;
+        const body = [
+          'Góðan dag,', '', 'Mig langar að panta gjafabréf.',
+          ...gifts.map(entry => '- ' + entry.gift), '', 'Nafn kaupanda: ',
+          'Netfang fyrir gjafabréfið: ', '', 'Kveðja'
+        ].join('\r\n');
+        window.location.href = 'mailto:keilusjoppan@gmail.com?subject=' +
+          encodeURIComponent('Pöntun á gjafabréfi') + '&body=' + encodeURIComponent(body);
+      });
+    })();
+  </script>
+
+  <div style="max-width: 600px; margin-top: 2rem;">
+    <h3>Greitt með millifærslu</h3>
+    <p class="ball-order-text" style="margin: .5rem 0 0;">
+      Við svörum með greiðsluupplýsingum og tilvísun sem þú setur í
+      skýringu millifærslunnar. Þegar greiðslan hefur borist sendum
+      við gjafabréfið í tölvupósti.
+    </p>
+    <!-- Greiðsluupplýsingar í vinnslu:
+         Reikningur: XXXX-XX-XXXXXX
+         Kennitala: XXXXXX-XXXX (ef þörf er á)
+         Setjið staðfestar upplýsingar hér áður en þær eru birtar. -->
+  </div>
+    </div>
+  </details>
+</section>
