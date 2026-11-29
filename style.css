@@ -1537,3 +1537,8 @@ header .brand img {
     background-position: center, 68% center;
   }
 }
+/* Forsíða – léttari skygging yfir kúlum og skóm */
+.cats .category-balls::before,
+.cats .category-shoes::before {
+  background: rgba(0, 0, 0, .18);
+}
