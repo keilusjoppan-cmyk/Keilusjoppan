@@ -1542,3 +1542,15 @@ header .brand img {
 .cats .category-shoes::before {
   background: rgba(0, 0, 0, .18);
 }
+/* Sama lógóstærð í hausnum á öllum síðum */
+header .logo img {
+  display: block;
+  width: 190px !important;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  header .logo img {
+    width: 150px !important;
+  }
+}
