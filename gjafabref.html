@@ -1,5 +1,70 @@
 <!doctype html>
 <html lang="is">
+  <style>
+  #gjafabref .gift-banner {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: 380px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    background: #111;
+  }
+
+  #gjafabref .gift-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 44%;
+    z-index: -1;
+    background:
+      linear-gradient(to right, #111, transparent 32%),
+      url("gjafabref-hero.webp") center / cover no-repeat;
+  }
+
+  #gjafabref .gift-banner-copy {
+    max-width: 47%;
+    padding: 1.5rem 1rem 1.5rem 0;
+  }
+
+  #gjafabref .gift-banner-copy::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: #d52e29;
+    margin-bottom: 1rem;
+  }
+
+  #gjafabref .gift-banner h2 {
+    font-size: clamp(30px, 4.5vw, 66px);
+    line-height: 1.04;
+    margin: 0 0 1rem;
+  }
+
+  #gjafabref .gift-banner p {
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    #gjafabref .gift-banner {
+      min-height: 0;
+    }
+
+    #gjafabref .gift-banner-copy {
+      max-width: none;
+      padding: 0 0 1rem;
+    }
+
+    #gjafabref .gift-banner::after {
+      position: static;
+      height: clamp(180px, 48vw, 280px);
+      background:
+        linear-gradient(to bottom, #111, transparent 25%),
+        url("gjafabref-hero.webp") center / cover no-repeat;
+    }
+  }
+</style>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
