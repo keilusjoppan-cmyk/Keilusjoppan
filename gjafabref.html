@@ -64,6 +64,15 @@
         url("gjafabref-hero.webp") center / cover no-repeat;
     }
   }
+    /* Gjafabréfsmynd – mýkri brúnir á tölvu */
+@media (min-width: 701px) {
+  #gjafabref .gift-banner::after {
+    background:
+      linear-gradient(to right, #111, transparent 30%, transparent 84%, #111),
+      linear-gradient(to bottom, #111, transparent 17%, transparent 80%, #111),
+      url("gjafabref-hero.webp") center 65% / cover no-repeat;
+  }
+}
 </style>
 <head>
   <meta charset="utf-8">
