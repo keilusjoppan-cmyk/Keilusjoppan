@@ -73,9 +73,6 @@ if (grid) {
           <div class="product-meta">
             <span>${p.category}</span>
 
-            <b class="stock ${p.inStock ? "in" : "out"}">
-              ${p.inStock ? "● TIL Á LAGER" : "○ EKKI TIL Á LAGER"}
-            </b>
           </div>
 
           <h3>${p.name}</h3>
