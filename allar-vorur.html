@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allar vörur | Keilusjoppan</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fyrirspurn.css">
+  <style>
+    .catalog-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-block: 1.5rem 2rem;
+    }
+
+    .catalog-category {
+      margin-block: 2.5rem;
+      scroll-margin-top: 8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">
+      <img src="keilusjoppan-an-sma-texta-480.png"
+           alt="Keilusjoppan – forsíða">
+    </a>
+
+    <nav>
+      <a href="index.html#flokkar">Vöruflokkar</a>
+      <a href="allar-vorur.html" aria-current="page">Vörur</a>
+      <a href="index.html#um">Um okkur</a>
+      <a href="gjafabref.html">Gjafabréf</a>
+      <a href="index.html#samband">Hafa samband</a>
+    </nav>
+  </header>
+
+  <main class="section white">
+    <h1>Allar vörur</h1>
+
+    <div class="catalog-links" aria-label="Vöruflokkar" role="navigation">
+      <a class="button" href="#kulur">Keilukúlur</a>
+      <a class="button" href="#skor">Keiluskór</a>
+      <a class="button" href="#toskur">Keilutöskur</a>
+      <a class="button" href="#fylgihlutir">Fylgihlutir</a>
+    </div>
+
+    <p id="catalog-status" role="status">Sæki vörur…</p>
+
+    <noscript>
+      <p>Skoðaðu <a href="index.html#flokkar">vöruflokkana á forsíðunni</a>.</p>
+    </noscript>
+
+    <div id="catalog"></div>
+  </main>
+
+  <footer>
+    <span>KEILUSJOPPAN</span>
+    <span>ALLT FYRIR KEILARANN</span>
+  </footer>
+
+  <script type="module">
+    const categories = [
+      { id: "kulur", name: "Keilukúlur", label: "Kúlur", file: "keilukulur.html" },
+      { id: "skor", name: "Keiluskór", label: "Skór", file: "keiluskór.html" },
+      { id: "toskur", name: "Keilutöskur", label: "Töskur", file: "keilutoskur.html" },
+      { id: "fylgihlutir", name: "Fylgihlutir", label: "Fylgihlutir", file: "fylgihlutir.html" }
+    ];
+
+    const catalog = document.querySelector("#catalog");
+    const status = document.querySelector("#catalog-status");
+
+    async function loadCards(category) {
+      const response = await fetch(category.file);
+      if (!response.ok) throw new Error(category.file);
+
+      const page = new DOMParser().parseFromString(
+        await response.text(), "text/html"
+      );
+
+      const cards = [...page.querySelectorAll("main .product-card")];
+      if (!cards.length) throw new Error(category.file);
+      return cards;
+    }
+
+    const results = await Promise.allSettled(categories.map(loadCards));
+
+    categories.forEach((category, index) => {
+      const section = document.createElement("section");
+      section.className = "catalog-category";
+      section.id = category.id;
+
+      const heading = document.createElement("h2");
+      heading.textContent = category.name;
+      section.append(heading);
+      catalog.append(section);
+
+      const result = results[index];
+      if (result.status === "rejected") {
+        const link = document.createElement("a");
+        link.href = category.file;
+        link.textContent = "Opna flokkasíðuna";
+        section.append("Ekki tókst að sækja vörur. ", link);
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "balls-grid";
+      section.append(grid);
+
+      const seen = new Set();
+
+      for (const card of result.value) {
+        const info = card.querySelector(".product-info, .product-body");
+        const title = info?.querySelector("h3");
+        if (!title) continue;
+
+        const image = card.querySelector(".product-image img");
+        const key = image?.getAttribute("src") || title.textContent.trim();
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        if (image) image.loading = "lazy";
+        card.querySelectorAll(".stock, .product-button, .product-link")
+          .forEach(element => element.remove());
+
+        let meta = info.querySelector(".product-meta");
+        if (!meta) {
+          meta = document.createElement("div");
+          meta.className = "product-meta";
+          info.prepend(meta);
+        }
+
+        const label = document.createElement("span");
+        label.textContent = category.label;
+        meta.prepend(label);
+        grid.append(card);
+      }
+    });
+
+    // Fyrirspurnarkóðinn les vöruspjöldin þegar hann hleðst.
+    const inquiryScript = document.createElement("script");
+    inquiryScript.src = "fyrirspurn.js";
+    inquiryScript.addEventListener("load", () => {
+      status.hidden = true;
+    });
+    inquiryScript.addEventListener("error", () => {
+      status.textContent = "Ekki tókst að hlaða fyrirspurnarhnöppunum.";
+    });
+    document.body.append(inquiryScript);
+  </script>
+</body>
+</html>
