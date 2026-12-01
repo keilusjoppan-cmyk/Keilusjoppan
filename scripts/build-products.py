@@ -160,7 +160,7 @@ def build():
     script = inquiry.read_text(encoding="utf-8")
     if script.count(LINK_MAP_MARKER) != 1:
         raise ValueError("Missing product page map marker in fyrirspurn.js")
-    marker_line = re.compile(r"const productPages = .*; " + re.escape(LINK_MAP_MARKER))
+    marker_line = re.compile(r"const\s+productPages\s*=\s*\{[^}]*\}\s*;\s*" + re.escape(LINK_MAP_MARKER))
     script, replacements = marker_line.subn(
         lambda _: f"const productPages = {json.dumps(pages, ensure_ascii=False)};",
         script,
