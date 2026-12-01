@@ -19,125 +19,153 @@
   <script src="fyrirspurn.js" defer></script>
 </head>
 <body>
-<header><a class="logo" href="#">
-  <img src="keilusjoppan-an-sma-texta-480.png"
-       alt="Keilusjoppan – Allt fyrir keilarann"
-       style="width:220px; height:auto; display:block;">
-</a>
-<nav>
-  <a href="#flokkar">Vöruflokkar</a>
- <a href="allar-vorur.html">Vörur</a>
-  <a href="#um">Um okkur</a>
-  <a href="#gjafabref">Gjafabréf</a>
-  <a href="#samband">Hafa samband</a>
-</nav>
+<header>
+  <a class="logo" href="#">
+    <img src="keilusjoppan-an-sma-texta-480.png"
+         alt="Keilusjoppan – Allt fyrir keilarann"
+         style="width:220px; height:auto; display:block;">
+  </a>
+  <nav>
+    <a href="#flokkar">Vöruflokkar</a>
+    <a href="allar-vorur.html">Vörur</a>
+    <a href="#thjonusta">Þjónusta</a>
+    <a href="#gjafabref">Gjafabréf</a>
+    <a href="#um">Um okkur</a>
+    <a href="#samband">Hafa samband</a>
+  </nav>
 </header>
-  <main>
-<section class="hero">
 
-  <div class="hero-content">
-    <p class="eyebrow">KEILUSJOPPAN</p>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">KEILUSJOPPAN</p>
+      <h1>ALLT FYRIR<br><em>KEILARANN</em></h1>
+      <p class="lead">
+        Hágæða keilukúlur, keiluskór, töskur og fylgihlutir
+        fyrir byrjendur jafnt sem lengra komna.
+        Fagleg keilukúluborun og persónuleg þjónusta.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:.75rem;">
+        <a class="button" href="allar-vorur.html">SKOÐA VÖRUR →</a>
+        <a class="button" href="#borun"
+           style="background:#fff; color:#111;">ÓSKA EFTIR BORUN →</a>
+      </div>
+    </div>
+  </section>
 
-    <h1>
-      ALLT FYRIR<br>
-      <em>KEILARANN</em>
-    </h1>
+  <section id="flokkar" class="section">
+    <p class="eyebrow">VÖRUFLOKKAR</p>
+    <h2>Finndu rétta búnaðinn</h2>
 
-    <p class="lead">
-      Hágæða keilukúlur, keiluskór, töskur og fylgihlutir
-      fyrir byrjendur jafnt sem lengra komna.
-      Fagleg keilukúluborun og persónuleg þjónusta.
+    <div class="cats">
+      <a class="category-card category-balls" href="keilukulur.html">
+        <span class="category-number">01</span>
+        <div class="category-content">
+          <h3>Keilukúlur</h3>
+          <p>Finndu réttu kúluna fyrir þig</p>
+          <span class="category-link">SKOÐA KEILUKÚLUR →</span>
+        </div>
+      </a>
+
+      <a class="category-card category-shoes" href="keiluskór.html">
+        <span class="category-number">02</span>
+        <div class="category-content">
+          <h3>Keiluskór</h3>
+          <p>Þægindi, stöðugleiki og rétt rennsli</p>
+          <span class="category-link">SKOÐA KEILUSKÓ →</span>
+        </div>
+      </a>
+
+      <a class="category-card category-bags" href="keilutoskur.html">
+        <span class="category-number">03</span>
+        <div class="category-content">
+          <h3>Keilutöskur</h3>
+          <p>Örugg geymsla fyrir búnaðinn þinn</p>
+          <span class="category-link">SKOÐA KEILUTÖSKUR →</span>
+        </div>
+      </a>
+
+      <a class="category-card category-accessories" href="fylgihlutir.html">
+        <span class="category-number">04</span>
+        <div class="category-content">
+          <h3>Fylgihlutir</h3>
+          <p>Allt sem keilarinn þarf.</p>
+          <span class="category-link">SKOÐA FYLGIHLUTI →</span>
+        </div>
+      </a>
+    </div>
+
+    <p style="margin-top:1.5rem;">
+      <a class="button" href="allar-vorur.html">SKOÐA ALLAR VÖRUR →</a>
+    </p>
+  </section>
+
+  <section id="thjonusta" class="section white" style="scroll-margin-top:8rem;">
+    <h2>Þjónusta</h2>
+    <p class="featured-intro">
+      Bættu þjónustu við fyrirspurnina þína og sendu hana til okkar.
+      Við svörum í tölvupósti og finnum tíma með þér þegar við á.
     </p>
 
-    <a class="button" href="#vorur">SKOÐA VÖRUR →</a>
-  </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.25rem;">
+      <article id="borun" class="product-card" style="scroll-margin-top:8rem;">
+        <div class="product-info" style="padding:1.25rem;">
+          <h3>Borun</h3>
+          <p class="product-description">
+            Þú getur óskað eftir borun á kúlu sem þú átt nú þegar,
+            líka ef þú keyptir hana annars staðar. Láttu okkur vita
+            hvaða kúlu þú ert með þegar þú sendir fyrirspurnina.
+          </p>
+          <p class="price">Hafðu samband um verð</p>
+        </div>
+      </article>
 
-</section>
-<section id="flokkar" class="section">
+      <article class="product-card">
+        <div class="product-info" style="padding:1.25rem;">
+          <h3>Ráðgjöf</h3>
+          <p class="product-description">
+            Ertu að velja kúlu, skó eða annan búnað?
+            Hafþór hjálpar þér að finna búnað sem hentar þínum leik.
+          </p>
+        </div>
+      </article>
 
-  <p class="eyebrow">VÖRUFLOKKAR</p>
-  <h2>Finndu rétta búnaðinn</h2>
-
-  <div class="cats">
-
-   <a class="category-card category-balls" href="keilukulur.html">
-      <span class="category-number">01</span>
-      <div class="category-content">
-        <h3>Keilukúlur</h3>
-        <p>Finndu réttu kúluna fyrir þig</p>
-        <span class="category-link">SKOÐA KEILUKÚLUR →</span>
-      </div>
-    </a>
-
- <a class="category-card category-shoes" href="keiluskór.html">
-  <span class="category-number">02</span>
-
-  <div class="category-content">
-    <h3>Keiluskór</h3>
-    <p>Þægindi, stöðugleiki og rétt rennsli</p>
-    <span class="category-link">SKOÐA KEILUSKÓ →</span>
-  </div>
-</a>
-
-    <a class="category-card category-bags" href="keilutoskur.html">
-  <span class="category-number">03</span>
-
-  <div class="category-content">
-    <h3>Keilutöskur</h3>
-    <p>Örugg geymsla fyrir búnaðinn þinn</p>
-    <span class="category-link">SKOÐA KEILUTÖSKUR →</span>
-  </div>
-</a>
-
-<a class="category-card category-accessories" href="fylgihlutir.html">
-  <span class="category-number">04</span>
-
-  <div class="category-content">
-    <h3>Fylgihlutir</h3>
-    <p>Allt sem keilarinn þarf.</p>
-    <span class="category-link">SKOÐA FYLGIHLUTI →</span>
-  </div>
-</a>
-
-  </div>
-
-</section>
-
-<section id="gjafabref" class="ball-order-cta gift-home">
-  <h2>Gjafabréf Keilusjoppunnar</h2>
-  <p class="ball-order-text">
-    Gefðu keilukúlu með borun, veldu eina eða fleiri vörur
-    eða láttu keilarann velja sjálfan með gjafabréfi fyrir upphæð.
-  </p>
-  <a class="ball-order-button" href="gjafabref.html">
-    SKOÐA GJAFABRÉF →
-  </a>
-</section>
-
-<section id="vorur" class="section white">
-
-  <div class="row">
-    <div>
-      <p class="eyebrow">VÖRUR</p>
-      <h2>Úr Keilusjoppunni</h2>
-
-      <p class="featured-intro">
-        Kíktu á nokkrar af okkar vinsælustu vörum. Skoðaðu vöruflokkana hér að ofan til að sjá meira úrval.
-      </p>
+      <article class="product-card">
+        <div class="product-info" style="padding:1.25rem;">
+          <h3>Keiluþjálfun</h3>
+          <p class="product-description">
+            Hafþór býður upp á einkaþjálfun og hópþjálfun.
+            Taktu fram hvorn kostinn þú vilt og hversu margir
+            eru í hópnum ef þú óskar eftir hóptíma.
+          </p>
+          <p class="price">12.000 kr. á tímann</p>
+        </div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <div id="productGrid" class="grid"></div>
-<p style="margin-top: 1.5rem;">
-  <a class="button" href="allar-vorur.html">SKOÐA ALLAR VÖRUR →</a>
-</p>
-</section>
+  <section id="gjafabref" class="section"
+           style="padding-block:2rem; background:#f4f3f0; scroll-margin-top:8rem;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+      <div>
+        <h2 style="font-size:clamp(1.6rem,4vw,2.25rem);">Gjafabréf</h2>
+        <p>Gefðu keilubúnað eða láttu keilarann velja sjálfan.</p>
+      </div>
+      <a class="button" href="gjafabref.html">SKOÐA GJAFABRÉF →</a>
+    </div>
+  </section>
 
-    </section>
+  <section id="vorur" class="section white">
+    <h2>Úr Keilusjoppunni</h2>
+    <div id="productGrid" class="grid"></div>
+  </section>
 
-
-
-
+  <script>
+    const featuredGrid = document.querySelector('#productGrid');
+    document.addEventListener('DOMContentLoaded', () => {
+      Array.from(featuredGrid.children).slice(4).forEach(card => card.remove());
+    });
+  </script>
 
 <section id="um" class="home-about">
 
