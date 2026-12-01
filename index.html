@@ -1,138 +1,5 @@
 <!doctype html>
 <html lang="is">
-  <style>
-  #thjonusta .product-card {
-    display: flex;
-    border-top: 3px solid #e5392d;
-  }
-
-  #thjonusta .product-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-  }
-
-  #thjonusta .inquiry-button {
-    margin-top: auto;
-  }
-
-  #thjonusta .product-info > :is(.product-description, .price) {
-    margin-bottom: 1rem;
-  }
-
-  .home-gift-bow {
-    display: block;
-    width: clamp(80px, 12vw, 150px);
-    max-height: 100px;
-    object-fit: contain;
-  }
-
-  @media (max-width: 600px) {
-    #gjafabref .home-gift-content {
-      flex: 1 1 65%;
-    }
-
-    #gjafabref .button {
-      order: 1;
-    }
-  }
-    #gjafabref {
-  background: #a82024 !important;
-  color: #fff;
-}
-
-#gjafabref h2,
-#gjafabref p {
-  color: #fff;
-}
-
-#gjafabref .button {
-  background: #fff;
-  color: #8c191d;
-}
-
-#gjafabref .home-gift-bow {
-  mix-blend-mode: normal;
-  background: #fff;
-  border-radius: 12px;
-  padding: 8px;
-}
-    #thjonusta {
-  background: #f7f4f2;
-}
-
-#thjonusta .product-card {
-  background: #fff;
-  border: 1px solid #e7dfdc;
-  border-top: 3px solid #802744;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(55, 24, 35, .07);
-}
-
-#thjonusta #borun {
-  background: #fcf4f6;
-}
-
-#thjonusta #borun .inquiry-button {
-  background: #70213c;
-  color: #fff;
-}
-
-#gjafabref {
-  padding-block: clamp(2.75rem, 6vw, 5rem) !important;
-  background: radial-gradient(
-    ellipse at 58% 50%,
-    #a66c80 0%,
-    #702540 42%,
-    #491329 100%
-  ) !important;
-}
-
-#gjafabref .home-gift-bow {
-  width: clamp(90px, 16vw, 200px);
-  max-height: 140px;
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  mix-blend-mode: multiply;
-}
-
-#gjafabref .button {
-  background: #fff;
-  color: #581a32;
-}
-</style>
-  #gjafabref {
-  background: radial-gradient(
-    ellipse at 57% 50%,
-    #91414b 0%,
-    #56141c 44%,
-    #3d0d14 100%
-  ) !important;
-}
-
-#gjafabref .button {
-  color: #56141c;
-}
-
-#thjonusta #borun {
-  background: #fff;
-}
-
-#thjonusta #borun .inquiry-button {
-  background: #222;
-}
-
-#thjonusta .product-card:nth-of-type(2) {
-  background: #fbf2f3;
-  border-top-color: #56141c;
-}
-
-#thjonusta .product-card:nth-of-type(2) .inquiry-button {
-  background: #56141c;
-  color: #fff;
-}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -150,6 +17,106 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="fyrirspurn.css">
   <script src="fyrirspurn.js" defer></script>
+  <style>
+    #thjonusta,
+    #borun,
+    #gjafabref {
+      scroll-margin-top: 8rem;
+    }
+
+    #thjonusta {
+      background: #f7f4f2;
+    }
+
+    .home-services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1.25rem;
+    }
+
+    #thjonusta .product-card {
+      display: flex;
+      background: #fff;
+      border: 1px solid #e7dfdc;
+      border-top: 3px solid #802744;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(55, 24, 35, .07);
+    }
+
+    #thjonusta .product-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      padding: 1.25rem;
+    }
+
+    #thjonusta .product-info > :is(.product-description, .price) {
+      margin-bottom: 1rem;
+    }
+
+    #thjonusta .inquiry-button {
+      margin-top: auto;
+    }
+
+    #thjonusta #radgjof {
+      background: #fbf2f3;
+      border-top-color: #56141c;
+    }
+
+    #thjonusta #radgjof .inquiry-button {
+      background: #56141c;
+      color: #fff;
+    }
+
+    #gjafabref {
+      padding-block: clamp(2.75rem, 6vw, 5rem);
+      background: radial-gradient(
+        ellipse at 58% 50%, #81404a 0%, #56141c 40%, #3d0d14 100%
+      );
+      color: #fff;
+    }
+
+    .home-gift-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    #gjafabref h2 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+    }
+
+    #gjafabref h2,
+    #gjafabref p {
+      color: #fff;
+    }
+
+    #gjafabref .button {
+      background: #fff;
+      color: #56141c;
+    }
+
+    #gjafabref .home-gift-bow {
+      display: block;
+      width: clamp(90px, 16vw, 200px);
+      max-height: 140px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    @media (max-width: 600px) {
+      .home-gift-content {
+        flex: 1 1 60%;
+      }
+
+      #gjafabref .home-gift-bow {
+        width: clamp(65px, 20vw, 90px);
+      }
+    }
+  </style>
 </head>
 <body>
 <header>
@@ -233,16 +200,16 @@
     </p>
   </section>
 
-  <section id="thjonusta" class="section white" style="scroll-margin-top:8rem;">
+  <section id="thjonusta" class="section white">
     <h2>Þjónusta</h2>
     <p class="featured-intro">
       Bættu þjónustu við fyrirspurnina þína og sendu hana til okkar.
       Við svörum í tölvupósti og finnum tíma með þér þegar við á.
     </p>
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.25rem;">
-      <article id="borun" class="product-card" style="scroll-margin-top:8rem;">
-        <div class="product-info" style="padding:1.25rem;">
+    <div class="home-services-grid">
+      <article id="borun" class="product-card">
+        <div class="product-info">
           <h3>Borun</h3>
           <p class="product-description">
             Þú getur óskað eftir borun á kúlu sem þú átt nú þegar,
@@ -253,8 +220,8 @@
         </div>
       </article>
 
-      <article class="product-card">
-        <div class="product-info" style="padding:1.25rem;">
+      <article id="radgjof" class="product-card">
+        <div class="product-info">
           <h3>Ráðgjöf</h3>
           <p class="product-description">
             Ertu að velja kúlu, skó eða annan búnað?
@@ -264,7 +231,7 @@
       </article>
 
       <article class="product-card">
-        <div class="product-info" style="padding:1.25rem;">
+        <div class="product-info">
           <h3>Keiluþjálfun</h3>
           <p class="product-description">
             Hafþór býður upp á einkaþjálfun og hópþjálfun.
@@ -277,11 +244,10 @@
     </div>
   </section>
 
-  <section id="gjafabref" class="section"
-           style="padding-block:2rem; background:#f4f3f0; scroll-margin-top:8rem;">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+  <section id="gjafabref" class="section">
+    <div class="home-gift-layout">
       <div class="home-gift-content">
-        <h2 style="font-size:clamp(1.6rem,4vw,2.25rem);">Gjafabréf</h2>
+        <h2>Gjafabréf</h2>
         <p>Gefðu keilubúnað eða láttu keilarann velja sjálfan.</p>
       </div>
       <img class="home-gift-bow" src="gjafabref-slaufa.png" alt="">
@@ -389,7 +355,8 @@
       og send í tölvupósti þegar greiðslan hefur borist.
     </dd>
   </dl>
-</div>
+    </div>
+  </div>
 </section>
 
 
