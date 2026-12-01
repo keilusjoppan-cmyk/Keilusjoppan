@@ -1,5 +1,43 @@
 <!doctype html>
 <html lang="is">
+  <style>
+  #thjonusta .product-card {
+    display: flex;
+    border-top: 3px solid #e5392d;
+  }
+
+  #thjonusta .product-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  #thjonusta .inquiry-button {
+    margin-top: auto;
+  }
+
+  #thjonusta .product-info > :is(.product-description, .price) {
+    margin-bottom: 1rem;
+  }
+
+  .home-gift-bow {
+    display: block;
+    width: clamp(80px, 12vw, 150px);
+    max-height: 100px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 600px) {
+    #gjafabref .home-gift-content {
+      flex: 1 1 65%;
+    }
+
+    #gjafabref .button {
+      order: 1;
+    }
+  }
+</style>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
