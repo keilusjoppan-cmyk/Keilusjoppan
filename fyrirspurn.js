@@ -175,6 +175,26 @@
     const brand = info.querySelector('.product-brand')?.textContent.trim();
     const name = brand ? brand + ' ' + label : label;
     const id = card.querySelector('.product-image img')?.getAttribute('src') || name;
+        if (id === 'storm-tropical-surge-kiwi.png' && page !== 'index.html') {
+      // Flokkasíðurnar og Allar vörur fá hlekkinn hér.
+      linkProductCard();
+    } else if (id === 'storm-tropical-surge-kiwi.png' && card.closest('#productGrid')) {
+      // Forsíðan getur opnast bæði með og án index.html í slóðinni.
+      linkProductCard();
+    }
+
+    function linkProductCard() {
+      const href = 'vorur/storm-tropical-surge-kiwi/';
+      const image = card.querySelector('.product-image img');
+
+      [image, title].forEach(node => {
+        if (!node || node.closest('a')) return;
+        const link = document.createElement('a');
+        link.href = href;
+        node.before(link);
+        link.append(node);
+      });
+    }
     const featuredCategory = info.querySelector('.product-meta span')?.textContent.trim();
     const itemCategory = category || ({ 'Skór': 'shoes', 'Kúlur': 'balls' })[featuredCategory] || '';
     let confirmationTimer;
