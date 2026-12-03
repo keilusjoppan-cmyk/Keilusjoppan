@@ -441,7 +441,7 @@ footer .logo span {
   position: relative;
   overflow: hidden;
   min-height: 300px;
-  background: linear-gradient( 90deg, rgba(10,10,10,.38) 0%, rgba(10,10,10,.18) 50%, rgba(10,10,10,.04) 100% ), url("keilukulur-category.png");
+  background: linear-gradient( 90deg, rgba(10,10,10,.38) 0%, rgba(10,10,10,.18) 50%, rgba(10,10,10,.04) 100% ), url("keilukulur-category.webp");
   background-size: cover;
   background-position: center;
   color: white !important;
@@ -779,7 +779,7 @@ footer .logo span {
 
 /* KEILUSKÓR – MYND Á FORSÍÐU */
 .cats .category-shoes {
-  background-image: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.72)), url("keiluskor-category.png") !important;
+  background-image: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.72)), url("keiluskor-category.webp") !important;
   background-size: cover !important;
   background-position: 65% center !important;
   background-repeat: no-repeat !important;
@@ -921,12 +921,12 @@ html {
 }
 
 .cats .category-balls {
-  background-image: linear-gradient( 90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.03) 45%, rgba(0,0,0,0) 100% ), url("keilukulur-category.png") !important;
+  background-image: linear-gradient( 90deg, rgba(0,0,0,.12) 0%, rgba(0,0,0,.03) 45%, rgba(0,0,0,0) 100% ), url("keilukulur-category.webp") !important;
   background-position: center !important;
 }
 
 .cats .category-shoes {
-  background-image: linear-gradient( 90deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.02) 45%, rgba(0,0,0,0) 100% ), url("keiluskor-category.png") !important;
+  background-image: linear-gradient( 90deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.02) 45%, rgba(0,0,0,0) 100% ), url("keiluskor-category.webp") !important;
   background-position: 65% center !important;
 }
 
@@ -989,7 +989,7 @@ html {
   overflow: hidden;
   min-height: 300px;
   color: #fff !important;
-  background-image: linear-gradient( 90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.08) 45%, rgba(0,0,0,.01) 100% ), url("keilutoskur-category.png") !important;
+  background-image: linear-gradient( 90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.08) 45%, rgba(0,0,0,.01) 100% ), url("keilutoskur-category.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -1048,7 +1048,7 @@ html {
   overflow: hidden;
   min-height: 300px;
   color: #fff !important;
-  background-image: linear-gradient( 90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.08) 45%, rgba(0,0,0,.01) 100% ), url("fylgihlutir-category.png") !important;
+  background-image: linear-gradient( 90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.08) 45%, rgba(0,0,0,.01) 100% ), url("fylgihlutir-category.webp") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
