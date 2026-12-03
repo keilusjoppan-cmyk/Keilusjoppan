@@ -63,7 +63,18 @@
   const instructions = element('p',
     'Hnappurinn opnar tölvupóst með vörulistanum. Við staðfestum pöntunina með þér og þú greiðir við afhendingu.');
   const message = element('a', 'Senda pöntunarfyrirspurn', 'inquiry-button');
-  dialog.append(heading, empty, list, instructions, message);
+  const clear = button('Tæma fyrirspurn', () => {
+    if (!window.confirm('Viltu fjarlægja allt úr fyrirspurninni?')) return;
+    selection = [];
+    saveSelection();
+    notice.hidden = true;
+    status.textContent = 'Fyrirspurnin hefur verið tæmd.';
+    renderList();
+    close.focus();
+  }, 'inquiry-secondary');
+  const actions = element('div', '', 'inquiry-controls');
+  actions.append(message, clear);
+  dialog.append(heading, empty, list, instructions, actions);
   document.body.append(dialog);
 
   const notice = element('div', '', 'inquiry-notice');
@@ -113,7 +124,8 @@
     updateCount();
     list.replaceChildren();
     empty.hidden = selection.length > 0;
-    list.hidden = instructions.hidden = message.hidden = selection.length === 0;
+    list.hidden = instructions.hidden = actions.hidden = selection.length === 0;
+    actions.style.display = actions.hidden ? 'none' : '';
     selection.forEach(item => {
       const row = element('li', '', 'inquiry-item');
       const controls = element('div', '', 'inquiry-controls');
