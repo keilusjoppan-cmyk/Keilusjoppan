@@ -3,6 +3,23 @@
   const email = 'keilusjoppan@gmail.com';
   const page = decodeURIComponent(location.pathname.split('/').pop()).normalize('NFC');
   let selection = [];
+  const emailOpenedKey = storageKey + '-email-opened';
+  let emailOpened = false;
+  try {
+    emailOpened = sessionStorage.getItem(emailOpenedKey) === '1';
+  } catch {
+    // Keep the prompt usable for this page when session storage is unavailable.
+  }
+
+  function setEmailOpened(opened) {
+    emailOpened = opened;
+    try {
+      if (opened) sessionStorage.setItem(emailOpenedKey, '1');
+      else sessionStorage.removeItem(emailOpenedKey);
+    } catch {
+      // Keep the in-memory state when session storage is unavailable.
+    }
+  }
 
   function loadSelection() {
     try {
@@ -63,18 +80,35 @@
   const instructions = element('p',
     'Hnappurinn opnar tölvupóst með vörulistanum. Við staðfestum pöntunina með þér og þú greiðir við afhendingu.');
   const message = element('a', 'Senda pöntunarfyrirspurn', 'inquiry-button');
+  const emailPrompt = element('div');
+  emailPrompt.hidden = true;
+  emailPrompt.style.cssText = 'background:#fff2f0;border:1px solid #ef382c;' +
+    'border-left:4px solid #ef382c;border-radius:8px;color:#291414;margin-top:1rem;padding:1rem';
+  const promptText = element('p',
+    'Ef pósturinn hefur verið sendur geturðu tæmt fyrirspurnina hér.');
+  promptText.style.margin = '0 0 .75rem';
   const clear = button('Tæma fyrirspurn', () => {
-    if (!window.confirm('Viltu fjarlægja allt úr fyrirspurninni?')) return;
+    setEmailOpened(false);
     selection = [];
     saveSelection();
     notice.hidden = true;
     status.textContent = 'Fyrirspurnin hefur verið tæmd.';
     renderList();
     close.focus();
+  });
+  const keep = button('Halda listanum', () => {
+    setEmailOpened(false);
+    renderList();
+    message.focus();
   }, 'inquiry-secondary');
-  const actions = element('div', '', 'inquiry-controls');
-  actions.append(message, clear);
-  dialog.append(heading, empty, list, instructions, actions);
+  const promptActions = element('div', '', 'inquiry-controls');
+  promptActions.append(clear, keep);
+  emailPrompt.append(promptText, promptActions);
+  message.addEventListener('click', () => {
+    setEmailOpened(true);
+    updateEmailPrompt();
+  });
+  dialog.append(heading, empty, list, instructions, message, emailPrompt);
   document.body.append(dialog);
 
   const notice = element('div', '', 'inquiry-notice');
@@ -120,12 +154,17 @@
       '&body=' + encodeURIComponent(body);
   }
 
+  function updateEmailPrompt() {
+    if (!selection.length && emailOpened) setEmailOpened(false);
+    emailPrompt.hidden = !emailOpened || selection.length === 0;
+  }
+
   function renderList() {
     updateCount();
     list.replaceChildren();
     empty.hidden = selection.length > 0;
-    list.hidden = instructions.hidden = actions.hidden = selection.length === 0;
-    actions.style.display = actions.hidden ? 'none' : '';
+    list.hidden = instructions.hidden = message.hidden = selection.length === 0;
+    updateEmailPrompt();
     selection.forEach(item => {
       const row = element('li', '', 'inquiry-item');
       const controls = element('div', '', 'inquiry-controls');
