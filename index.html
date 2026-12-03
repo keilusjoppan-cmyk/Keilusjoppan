@@ -24,7 +24,12 @@
       scroll-margin-top: 8rem;
     }
 
+    #flokkar {
+      padding-bottom: clamp(1.25rem, 2.5vw, 2.25rem);
+    }
+
     #thjonusta {
+      padding-top: clamp(1.25rem, 2.5vw, 2.25rem);
       background: #f7f4f2;
     }
 
@@ -74,7 +79,7 @@
     }
 
     #gjafabref {
-      padding-block: clamp(2.75rem, 6vw, 5rem);
+      padding-block: clamp(1.75rem, 3.4vw, 2.9rem);
       background: #000;
       color: #fff;
     }
@@ -87,7 +92,7 @@
     }
 
     #gjafabref h2 {
-      font-size: clamp(2.75rem, 6.7vw, 5.4rem);
+      font-size: clamp(2.25rem, 5vw, 4.1rem);
       line-height: 1;
       color: #fff;
     }
@@ -108,14 +113,24 @@
 
     .home-gift-image {
       display: block;
-      width: 100%;
+      width: min(100%, 25rem);
       height: auto;
-      border-radius: 14px;
+      justify-self: end;
+      mask-image:
+        linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+        linear-gradient(to bottom, transparent, #000 13%, #000 78%, transparent);
+      mask-composite: intersect;
     }
 
     @media (max-width: 680px) {
       .home-gift-layout {
         grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .home-gift-image {
+        width: min(100%, 20rem);
+        justify-self: center;
       }
     }
   </style>
