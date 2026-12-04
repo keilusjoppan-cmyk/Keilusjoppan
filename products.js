@@ -30,14 +30,14 @@ const products = [
   {
     name: "Storm 1-Ball Solo Tote Black/Red",
     category: "Töskur",
-    price: "Hafðu samband",
+    price: "6.900 kr.",
     inStock: true,
     image: "storm-1-ball-solo-tote-black-red.png"
   },
   {
     name: "900 Global 2-Ball Deluxe Roller",
     category: "Töskur",
-    price: "Hafðu samband",
+    price: "26.500 kr.",
     inStock: true,
     image: "900-global-2-ball-deluxe-roller-blue-gold.png"
   },
