@@ -44,16 +44,9 @@ const products = [
   {
     name: "ProBowl Shammy",
     category: "Fylgihlutir",
-    price: "Hafðu samband",
+    price: "3.000 kr.",
     inStock: true,
     image: "probowl-shammy.png"
-  },
-  {
-    name: "Storm Max Pro Thumb Tape",
-    category: "Fylgihlutir",
-    price: "Hafðu samband",
-    inStock: true,
-    image: "storm-max-pro-thumb-tape.png"
   }
 ];
 
